@@ -1,8 +1,11 @@
 import http from "http";
+import { json } from "stream/consumers";
 const PORT = 8000;
 
 const server = http.createServer((req, res) => {
-  res.end("Hello World");
+  res.writeHead(200, { "content-type": "text/html" });
+
+  res.end("<h1> Hello world</h1>");
 });
 
 server.listen(PORT, () => {

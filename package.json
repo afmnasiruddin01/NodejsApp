@@ -1,11 +1,12 @@
 {
   "name": "nodejsapp",
   "version": "1.0.0",
-  "description": "",
-  "type": "module",
+  "description": "31:39",
   "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon server.js"
   },
   "repository": {
     "type": "git",
@@ -17,5 +18,8 @@
   "bugs": {
     "url": "https://github.com/afmnasiruddin01/NodejsApp/issues"
   },
-  "homepage": "https://github.com/afmnasiruddin01/NodejsApp#readme"
+  "homepage": "https://github.com/afmnasiruddin01/NodejsApp#readme",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
 }
