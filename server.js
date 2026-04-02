@@ -1,11 +1,36 @@
 import http from "http";
-import { json } from "stream/consumers";
-const PORT = 8000;
+import fs from "fs/promises";
+import url from "url";
+import path from "path";
+const PORT = process.env.PORT || 3000;
 
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { "content-type": "text/html" });
+// Get current path
+const __filename = url.fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
-  res.end("<h1> Hello world</h1>");
+const server = http.createServer(async (req, res) => {
+  try {
+    // check if GET request
+    if (req.method === "GET") {
+      let filepath;
+      if (req.url === "/") {
+        filepath = path.join(__dirname, "public", "index.html");
+      } else if (req.url === "/about") {
+        filepath = path.join(__dirname, "public", "about.html");
+      } else {
+        throw new Error("Not Found");
+      }
+      const data = await fs.readFile(filepath);
+      res.setHeader("content-type", "text\html");
+      res.write(data);
+      res.end();
+    } else {
+      throw new Error("Method not allowed");
+    }
+  } catch (e) {
+    res.writeHead(500, { "content-type": "text/plain" });
+    res.end("Server Error");
+  }
 });
 
 server.listen(PORT, () => {
